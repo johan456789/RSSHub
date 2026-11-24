@@ -5,8 +5,7 @@ import InvalidParameterError from '@/errors/types/invalid-parameter';
 import type { Data, DataItem, Route } from '@/types';
 import cache from '@/utils/cache';
 import ofetch from '@/utils/ofetch';
-import { parseDate } from '@/utils/parse-date';
-import timezone from '@/utils/timezone';
+import { parseDate } from '@/utils/time';
 
 export const route: Route = {
     path: '/blog/:id/:categoryId?',
@@ -79,7 +78,7 @@ async function handler(ctx): Promise<Data> {
             return {
                 title: $item.find('.title h2 a').text().trim(),
                 link: $item.find('.title h2 a').attr('href'),
-                pubDate: timezone(parseDate(date, 'MMM DD YYYY HH:mm'), 8),
+                pubDate: parseDate(date, 'MMM DD YYYY HH:mm', 8),
                 author: $item.find('p.author').text().split('發表在')[0].trim() || undefined,
                 category: $item
                     .find('.tag__link')
