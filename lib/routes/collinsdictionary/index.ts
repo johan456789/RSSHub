@@ -1,6 +1,6 @@
 import type { Data, Route } from '@/types';
 import ofetch from '@/utils/ofetch';
-import { parseDate } from '@/utils/parse-date';
+import { parseDate } from '@/utils/time';
 
 const ROOT_URL = 'https://blog.collinsdictionary.com';
 const CDN_HOST = 's28434.pcdn.co';
